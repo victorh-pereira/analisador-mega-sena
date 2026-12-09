@@ -1,6 +1,6 @@
 import StatCard from '../components/StatCard';
 import { formatDate } from '../components/format';
-import { delay, frequency, hotCold, sumStats } from '../lib/stats';
+import { delay, frequency, hotCold, megaDaViradaDraws, sumStats } from '../lib/stats';
 import type { Draw } from '../lib/types';
 
 interface ViewProps {
@@ -16,9 +16,7 @@ export default function OverviewView({ draws }: ViewProps) {
   const delays = delay(draws);
   const atrasadas = [...delays].sort((a, b) => b.current - a.current);
   const recent = draws.slice(-5).reverse();
-  const viradas = draws
-    .filter((d) => d.data.endsWith('-12-31') && d.data >= '2009-12-31')
-    .reverse();
+  const viradas = megaDaViradaDraws(draws).reverse();
 
   return (
     <div className="view">
@@ -72,8 +70,8 @@ export default function OverviewView({ draws }: ViewProps) {
         <div className="card card--dark">
           <h3 className="card-title">Mega da Virada</h3>
           <p className="card-note">
-            Sorteios especiais de 31 de dezembro desde 2009 — {viradas.length} edições na base. Mesmas
-            regras, prêmio maior, a mesma aleatoriedade.
+            Sorteios especiais de ano novo desde 2009 — {viradas.length} edições na base, incluindo a de
+            2025, apurada em 01/01/2026 após adiamento. Mesmas regras, prêmio maior, a mesma aleatoriedade.
           </p>
           <div className="games-list">
             {viradas.slice(0, 4).map((draw) => (

@@ -7,6 +7,7 @@ import {
   findExactDraw,
   frequency,
   hotCold,
+  megaDaViradaDraws,
   pairCooccurrence,
   repeatsFromPrevious,
   sumStats,
@@ -57,6 +58,14 @@ describe('base real (3096 concursos)', () => {
     expect(findExactDraw(draws, first.dezenas)?.concurso).toBe(first.concurso);
     expect(findExactDraw(draws, [1, 2, 3, 4, 5, 6])).toBeNull();
     expect(findContainedDraws(draws, first.dezenas).length).toBeGreaterThanOrEqual(1);
+  });
+
+  it('reconhece as 17 edições da Mega da Virada (2009–2025)', () => {
+    const viradas = megaDaViradaDraws(draws);
+    expect(viradas).toHaveLength(17);
+    expect(viradas[0].data).toBe('2009-12-31');
+    expect(viradas.at(-1)!.concurso).toBe(2955);
+    expect(viradas.at(-1)!.data).toBe('2026-01-01');
   });
 
   it('gera jogos válidos nos 5 métodos com a base real', () => {

@@ -237,3 +237,28 @@ export function findContainedDraws(draws: Draw[], dezenas: number[]): Draw[] {
   const pool = new Set(dezenas);
   return draws.filter((draw) => draw.dezenas.every((d) => pool.has(d)));
 }
+
+/**
+ * Sorteios da Mega da Virada a partir de 2009 (a primeira edição).
+ * Normalmente ocorrem em 31/12; em 2025 a Caixa adiou a extração para 01/01/2026,
+ * então também reconhecemos um sorteio de ano novo quando ele vem depois de um
+ * intervalo longo desde o último concurso de dezembro.
+ */
+export function megaDaViradaDraws(draws: Draw[]): Draw[] {
+  const result: Draw[] = [];
+  for (let i = 0; i < draws.length; i++) {
+    const draw = draws[i];
+    if (draw.data >= '2009-12-31' && draw.data.endsWith('-12-31')) {
+      result.push(draw);
+      continue;
+    }
+    if (!draw.data.endsWith('-01-01')) continue;
+    const prev = draws[i - 1];
+    if (!prev) continue;
+    const prevYear = Number(draw.data.slice(0, 4)) - 1;
+    if (!prev.data.startsWith(`${prevYear}-12`)) continue;
+    const gap = (Date.parse(draw.data) - Date.parse(prev.data)) / 86_400_000;
+    if (gap >= 10) result.push(draw);
+  }
+  return result;
+}
