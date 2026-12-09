@@ -178,3 +178,62 @@ export function consecutiveDistribution(draws: Draw[]): number[] {
   for (const draw of draws) dist[consecutivePairsCount(draw.dezenas)]++;
   return dist;
 }
+
+export function repeatsFromPrevious(draws: Draw[]): number[] {
+  const dist = new Array<number>(7).fill(0);
+  for (let i = 1; i < draws.length; i++) {
+    const prev = new Set(draws[i - 1].dezenas);
+    const repeated = draws[i].dezenas.filter((d) => prev.has(d)).length;
+    dist[repeated]++;
+  }
+  return dist;
+}
+
+export function pairKey(a: number, b: number): string {
+  const min = Math.min(a, b);
+  const max = Math.max(a, b);
+  return `${min}-${max}`;
+}
+
+export function pairCooccurrence(draws: Draw[]): Map<string, number> {
+  const map = new Map<string, number>();
+  for (const draw of draws) {
+    const dezenas = [...draw.dezenas].sort((a, b) => a - b);
+    for (let i = 0; i < dezenas.length; i++) {
+      for (let j = i + 1; j < dezenas.length; j++) {
+        const key = pairKey(dezenas[i], dezenas[j]);
+        map.set(key, (map.get(key) ?? 0) + 1);
+      }
+    }
+  }
+  return map;
+}
+
+export function topPairs(
+  draws: Draw[],
+  limit: number,
+): Array<{ a: number; b: number; count: number }> {
+  const entries = [...pairCooccurrence(draws).entries()].map(([key, count]) => {
+    const [a, b] = key.split('-').map(Number);
+    return { a, b, count };
+  });
+  entries.sort((x, y) => y.count - x.count || x.a - y.a || x.b - y.b);
+  return entries.slice(0, limit);
+}
+
+function setKey(dezenas: number[]): string {
+  return [...dezenas].sort((a, b) => a - b).join(',');
+}
+
+export function findExactDraw(draws: Draw[], dezenas: number[]): Draw | null {
+  const key = setKey(dezenas);
+  for (const draw of draws) {
+    if (setKey(draw.dezenas) === key) return draw;
+  }
+  return null;
+}
+
+export function findContainedDraws(draws: Draw[], dezenas: number[]): Draw[] {
+  const pool = new Set(dezenas);
+  return draws.filter((draw) => draw.dezenas.every((d) => pool.has(d)));
+}
