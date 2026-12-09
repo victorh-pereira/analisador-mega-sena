@@ -90,18 +90,11 @@ docs/                  # design e plano do projeto
 A atribuição acima é obrigatória ao redistribuir o projeto ou o dataset. O app também exibe o
 crédito no rodapé.
 
+Detalhe histórico: a Mega da Virada de 2025 foi adiada e apurada em **01/01/2026** (primeiro
+adiamento da história). O app reconhece essa edição especial mesmo fora de 31/12.
+
 ## Deploy opcional
 
 Como o build é um único `dist/index.html`, dá para publicar em qualquer hospedagem estática — por
 exemplo, GitHub Pages. Nesse caso, copie o conteúdo de `dist/` para a branch de publicação. O uso
 por `file://` continua funcionando sem mudanças.
-
-## Identidade dos commits
-
-Os commits iniciais usam uma identidade local provisória
-(`Analisador Mega (local) <local@analisador-mega.invalid>`). Antes de publicar no seu git, ajuste:
-
-```bash
-git config user.name "Seu Nome"
-git config user.email "seu@email"
-```
