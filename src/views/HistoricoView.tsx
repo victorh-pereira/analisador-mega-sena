@@ -17,6 +17,7 @@ export default function HistoricoView({ draws }: ViewProps) {
       .map((draw) => ({
         concurso: draw.concurso,
         data: formatDate(draw.data),
+        dataOrdenacao: draw.data,
         dezenas: draw.dezenas.map((d) => String(d).padStart(2, '0')).join('  '),
       }));
   }, [draws, query]);
@@ -52,7 +53,7 @@ export default function HistoricoView({ draws }: ViewProps) {
           <DataTable
             columns={[
               { key: 'concurso', label: 'Concurso', numeric: true },
-              { key: 'data', label: 'Data' },
+              { key: 'data', label: 'Data', sortKey: 'dataOrdenacao' },
               { key: 'dezenas', label: 'Dezenas' },
             ]}
             rows={rows}

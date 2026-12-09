@@ -90,6 +90,9 @@ function validate(opts: GenerateOptions): void {
   if (!Number.isInteger(count) || count < 1) {
     throw new Error('A quantidade de jogos deve ser pelo menos 1.');
   }
+  if (count > 50) {
+    throw new Error('A quantidade de jogos deve ser no máximo 50.');
+  }
   for (const d of [...fixed, ...excluded]) {
     if (!Number.isInteger(d) || d < 1 || d > 60) {
       throw new Error(`Dezena inválida: ${d}. Use números de 1 a 60.`);

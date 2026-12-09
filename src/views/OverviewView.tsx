@@ -16,6 +16,9 @@ export default function OverviewView({ draws }: ViewProps) {
   const delays = delay(draws);
   const atrasadas = [...delays].sort((a, b) => b.current - a.current);
   const recent = draws.slice(-5).reverse();
+  const viradas = draws
+    .filter((d) => d.data.endsWith('-12-31') && d.data >= '2009-12-31')
+    .reverse();
 
   return (
     <div className="view">
@@ -62,6 +65,32 @@ export default function OverviewView({ draws }: ViewProps) {
             value={String(atrasadas[0].dezena).padStart(2, '0')}
             hint={`${atrasadas[0].current} concursos sem sair`}
           />
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="card card--dark">
+          <h3 className="card-title">Mega da Virada</h3>
+          <p className="card-note">
+            Sorteios especiais de 31 de dezembro desde 2009 — {viradas.length} edições na base. Mesmas
+            regras, prêmio maior, a mesma aleatoriedade.
+          </p>
+          <div className="games-list">
+            {viradas.slice(0, 4).map((draw) => (
+              <div className="game-head" key={draw.concurso}>
+                <span className="game-index" style={{ color: 'var(--muted)' }}>
+                  #{draw.concurso} · {formatDate(draw.data)}
+                </span>
+                <div className="balls">
+                  {draw.dezenas.map((d) => (
+                    <span className="ball ball--sm" key={d}>
+                      {String(d).padStart(2, '0')}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 

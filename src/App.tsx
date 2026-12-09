@@ -26,6 +26,24 @@ export default function App() {
   const draws = useMemo(() => parseMegaData(raw as RawMegaData), []);
   const [active, setActive] = useState<TabId>('visao');
 
+  if (draws.length === 0) {
+    return (
+      <div className="app">
+        <main className="main">
+          <div className="view">
+            <div className="card">
+              <h1 className="card-title">Nenhum concurso na base</h1>
+              <p className="card-note">
+                O arquivo de dados está vazio. Rode <code>npm run fetch-data</code> e gere o build de
+                novo.
+              </p>
+            </div>
+          </div>
+        </main>
+      </div>
+    );
+  }
+
   const last = draws[draws.length - 1];
   const first = draws[0];
 

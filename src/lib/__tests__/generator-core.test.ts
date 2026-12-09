@@ -73,6 +73,7 @@ describe('generateGames (equilibrado)', () => {
 
   it('lança em configurações impossíveis', () => {
     expect(() => generateGames({ draws, method: 'equilibrado', count: 1, numbersPerGame: 5 })).toThrow();
+    expect(() => generateGames({ draws, method: 'equilibrado', count: 51, numbersPerGame: 6 })).toThrow();
     expect(() =>
       generateGames({ draws, method: 'equilibrado', count: 1, numbersPerGame: 6, fixed: [1], excluded: [1] }),
     ).toThrow();

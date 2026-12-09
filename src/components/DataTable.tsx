@@ -4,6 +4,8 @@ export interface DataTableColumn {
   key: string;
   label: string;
   numeric?: boolean;
+  /** Campo usado para ordenar quando difere do valor exibido. */
+  sortKey?: string;
 }
 
 interface DataTableProps {
@@ -21,8 +23,10 @@ export default function DataTable({ columns, rows, initialSortKey }: DataTablePr
 
   const sorted = [...rows].sort((a, b) => {
     if (!sortKey) return 0;
-    const av = a[sortKey];
-    const bv = b[sortKey];
+    const column = columns.find((c) => c.key === sortKey);
+    const field = column?.sortKey ?? sortKey;
+    const av = a[field];
+    const bv = b[field];
     let cmp: number;
     if (typeof av === 'number' && typeof bv === 'number') {
       cmp = av - bv;
