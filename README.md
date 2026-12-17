@@ -93,8 +93,20 @@ crédito no rodapé.
 Detalhe histórico: a Mega da Virada de 2025 foi adiada e apurada em **01/01/2026** (primeiro
 adiamento da história). O app reconhece essa edição especial mesmo fora de 31/12.
 
-## Deploy opcional
+## Publicação (GitHub Pages)
 
-Como o build é um único `dist/index.html`, dá para publicar em qualquer hospedagem estática — por
-exemplo, GitHub Pages. Nesse caso, copie o conteúdo de `dist/` para a branch de publicação. O uso
-por `file://` continua funcionando sem mudanças.
+O app também está publicado em
+**[victorh-pereira.github.io/analisador-mega-sena](https://victorh-pereira.github.io/analisador-mega-sena/)**.
+O deploy é automático: a cada push na `main`, a GitHub Action em
+`.github/workflows/deploy.yml` roda os testes, gera o build e publica o `dist/`.
+
+Como o build é um único `dist/index.html`, ele continua funcionando por duplo-clique (`file://`)
+sem depender do Pages ou de qualquer servidor.
+
+## Licença
+
+- **Código:** [MIT](LICENSE) © 2026 Victor Hugo Pereira — use, modifique e redistribua mantendo o
+  aviso de copyright, sem garantia.
+- **Dados históricos:** o dataset permanece sob **CC BY 4.0** (Caixa / ValorFinal), com a atribuição
+  descrita acima. A licença MIT **não** substitui nem se aplica aos dados.
+
